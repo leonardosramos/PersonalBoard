@@ -1,159 +1,99 @@
-# Turborepo starter
+# Personal Board 📊
 
-This Turborepo starter is maintained by the Turborepo core team.
+O **Personal Board** é um painel unificado para gestão e análise financeira inteligente. Construído do zero em arquitetura de monorepo, a aplicação conta com integrações avançadas de Open Finance para buscar extratos reais, oferecendo controle orçamentário moderno e centralizado.
 
-## Using this example
+Versão atual: `v0.1.0` (Fase 3 do MVP - Open Finance)
 
-Run the following command:
+---
 
-```sh
-npx create-turbo@latest
+## 🏗️ Arquitetura e Tech Stack
+
+O projeto adota uma arquitetura de Monorepo utilizando [Turborepo](https://turborepo.org/), separando Front-end e Back-end, mas compartilhando as mesmas raízes.
+
+- **Frontend (`apps/web`)**: Next.js 14+ (App Router), React, Tailwind CSS, shadcn/ui.
+- **Backend (`apps/api`)**: NestJS (Framework Node.js estruturado), Prisma ORM (para manipulação fluida de banco de dados).
+- **Banco de Dados**: PostgreSQL rodando via Docker.
+- **Integrações de Terceiros**: Pluggy (Motor de Open Finance na América Latina).
+- **Gerenciador de Pacotes**: `pnpm`
+
+---
+
+## 📂 Estrutura de Pastas
+
+```text
+/
+├── apps/
+│   ├── api/       # (Backend NestJS + Prisma)
+│   └── web/       # (Frontend Next.js)
+├── packages/      # Configurações compartilhadas (ESLint, TS, UI)
+├── docker-compose.yml
+└── package.json
 ```
 
-## What's inside?
+---
 
-This Turborepo includes the following packages/apps:
+## 🔐 Variáveis de Ambiente
 
-### Apps and Packages
+> **Nota de Segurança:** As chaves de API, segredos e senhas de banco de dados não são versionadas. Elas devem ser preenchidas no arquivo `.env` dentro de `apps/api/` em cada ambiente (local, dev, prod). 
+> Um arquivo com a documentação sensível foi entregue em um documento privado do projeto para o desenvolvedor.
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### Banco de Dados (PostgreSQL via Docker)
+As configurações devem refletir o arquivo `docker-compose.yml` e a URL de conexão do Prisma.
+- **Container Name**: `personal_board_db`
+- **Porta Local**: `5433`
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+**Exemplo de Connection String (Prisma)** (a ser colocado no `.env`):
+```env
+DATABASE_URL="postgresql://<USER>:<PASSWORD>@localhost:5433/<DB_NAME>?schema=public"
 ```
 
-Without global `turbo`, use your package manager:
+### Pluggy - Open Finance
+O pacote oficial `pluggy-sdk` no backend cuida da assinatura dos JWT tokens utilizando chaves que devem estar presentes no `.env` da API.
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
+- **PLUGGY_CLIENT_ID**: Necessário no `.env`
+- **PLUGGY_CLIENT_SECRET**: Necessário no `.env`
+
+---
+
+## 🚀 Como Executar o Projeto
+
+**1. Suba o banco de dados via Docker:**
+Na raiz do projeto (onde está o `docker-compose.yml`), rode:
+```bash
+docker compose up -d
+```
+Verifique se a porta `5433` está mapeada.
+
+**2. Instale as dependências:**
+Na raiz do projeto, instale tudo via `pnpm`:
+```bash
+pnpm install
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
+**3. Gere o Prisma Client (Backend):**
+Caso as tabelas não estejam geradas, você pode empurrar o schema mais recente (destrutivo no dev):
+```bash
+cd apps/api
+npx prisma db push
 ```
 
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+**4. Rode o ambiente de desenvolvimento unificado:**
+Na raiz do monorepo, utilize o Turbo para iniciar tanto o Front quanto o Back:
+```bash
+pnpm dev
 ```
+Isso levantará:
+- **Web (Next.js)**: `http://localhost:3000`
+- **API (NestJS)**: `http://localhost:3000/api` (as rotas variam dependendo da configuração no main.ts, geralmente 3001)
 
-### Develop
+---
 
-To develop all apps and packages, run the following command:
+## 📚 Funcionalidades Construídas (Fases do MVP)
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+1. **Fase 1: Infraestrutura e Banco**: Setup do Monorepo, Docker, Prisma, e scaffolding do Nest.js. Migrações da estrutura de `User`, `Account`, `Category`, `Transaction`. Autenticação JWT estática provisória.
+2. **Fase 2: Telas e Layout**: Layout elegante (Dark/Light mode, Shadcn), roteamento do Next.js (protegido por middleware de token falso). Páginas de `Contas`, `Extrato`, `Analytics`, e `Dashboard`.
+3. **Fase 3: Integração Pluggy**: Implementação real. Tabela de `OpenFinanceConnection`, webhook flow de criação de item e Token. Mecanismo robusto de Upsert no banco (método `fetchAllTransactions`) que previne duplicação de contas. Widgets funcionais habilitados com modo Sandbox na listagem de contas, além do botão de sincronização manual.
 
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+## Próximos Passos (Fase 4)
+- Geração de *Insights* através dos dados absorvidos da API da Pluggy.
+- Automação de inteligência para classificar os gastos que a API envia em nosso modelo estático de categorias.
