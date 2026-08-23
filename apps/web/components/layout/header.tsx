@@ -19,7 +19,7 @@ export function Header() {
             </button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-64 bg-card border-r border-border">
-            <div className="flex h-screen flex-col">
+            <div className="flex h-full flex-col">
               <SidebarContent onItemClick={() => setOpen(false)} />
             </div>
           </SheetContent>
