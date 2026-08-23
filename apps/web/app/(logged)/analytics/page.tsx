@@ -234,7 +234,7 @@ export default function AnalyticsPage() {
                 <ArrowUpIcon className="h-4 w-4 text-emerald-500" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-emerald-500">{formatCurrency(totalIncome)}</div>
+                <div className="text-2xl font-bold text-emerald-500 truncate" title={formatCurrency(totalIncome)}>{formatCurrency(totalIncome)}</div>
               </CardContent>
             </Card>
             <Card>
@@ -243,7 +243,7 @@ export default function AnalyticsPage() {
                 <ArrowDownIcon className="h-4 w-4 text-rose-500" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-rose-500">{formatCurrency(totalExpense)}</div>
+                <div className="text-2xl font-bold text-rose-500 truncate" title={formatCurrency(totalExpense)}>{formatCurrency(totalExpense)}</div>
               </CardContent>
             </Card>
             <Card>
@@ -252,7 +252,10 @@ export default function AnalyticsPage() {
                 <WalletIcon className="h-4 w-4 text-primary" />
               </CardHeader>
               <CardContent>
-                <div className={`text-2xl font-bold ${totalIncome - totalExpense >= 0 ? 'text-primary' : 'text-rose-500'}`}>
+                <div 
+                  className={`text-2xl font-bold truncate ${totalIncome - totalExpense >= 0 ? 'text-primary' : 'text-rose-500'}`}
+                  title={formatCurrency(totalIncome - totalExpense)}
+                >
                   {formatCurrency(totalIncome - totalExpense)}
                 </div>
               </CardContent>

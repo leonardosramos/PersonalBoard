@@ -32,7 +32,11 @@ export default function DashboardPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const data = await fetchApi("/transactions");
+        const [data, accountsData] = await Promise.all([
+          fetchApi("/transactions"),
+          fetchApi("/accounts").catch(() => [])
+        ]);
+
         setTransactions(data);
         
         // Fetch Insights
@@ -42,21 +46,24 @@ export default function DashboardPage() {
         const inc = data.filter((t: Transaction) => t.type === "INCOME").reduce((acc: number, t: Transaction) => acc + t.amount, 0);
         const exp = data.filter((t: Transaction) => t.type === "EXPENSE").reduce((acc: number, t: Transaction) => acc + Math.abs(t.amount), 0);
         
+        const realBalance = accountsData.reduce((acc: number, account: any) => acc + account.balance, 0);
+
         setSummary({
           income: inc,
           expense: exp,
-          balance: inc - exp
+          balance: realBalance
         });
 
         // Agrupar dados para o Gráfico de Evolução de Saldo Diário
         const sorted = [...data].sort((a,b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-        let runningBalance = 0;
+        
+        // O saldo inicial (antes da primeira transação) é o saldo atual menos o impacto de todas as transações
+        let runningBalance = realBalance - inc + exp;
         const dailyMap = new Map();
         
         sorted.forEach((t) => {
            runningBalance += t.type === 'INCOME' ? t.amount : -Math.abs(t.amount);
            const day = new Date(t.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-           // Se houver várias no mesmo dia, mantemos o saldo da última do dia
            dailyMap.set(day, { date: day, saldo: runningBalance });
         });
         
@@ -97,7 +104,7 @@ export default function DashboardPage() {
             <Wallet className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold truncate" title={formatCurrency(summary.balance)}>
               {formatCurrency(summary.balance)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">Soma de todas as contas</p>
@@ -110,7 +117,7 @@ export default function DashboardPage() {
             <ArrowUpRight className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-emerald-500">
+            <div className="text-2xl font-bold text-emerald-500 truncate" title={formatCurrency(summary.income)}>
               {formatCurrency(summary.income)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">Este mês</p>
@@ -123,7 +130,7 @@ export default function DashboardPage() {
             <ArrowDownRight className="h-4 w-4 text-rose-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-rose-500">
+            <div className="text-2xl font-bold text-rose-500 truncate" title={formatCurrency(summary.expense)}>
               {formatCurrency(summary.expense)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">Este mês</p>
