@@ -117,7 +117,7 @@ export class OpenFinanceService {
       fromDate.setDate(fromDate.getDate() - 60);
       const from = fromDate.toISOString().split('T')[0]; // Formato YYYY-MM-DD
 
-      const transactions = await client.fetchAllTransactions(acc.id, { from });
+      const transactions = await client.fetchAllTransactions(acc.id, { dateFrom: from });
       
       for (const trx of transactions) {
         await this.prisma.transaction.upsert({
