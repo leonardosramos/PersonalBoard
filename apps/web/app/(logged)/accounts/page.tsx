@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { fetchApi } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Wallet, CreditCard, PiggyBank, Plus } from "lucide-react";
+import { Wallet, CreditCard, PiggyBank, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Account = {
@@ -54,6 +54,18 @@ export default function AccountsPage() {
     }
   };
 
+  const handleDelete = async (accountId: string) => {
+    if (!confirm("Tem certeza que deseja remover esta conta? Ela não será mais sincronizada.")) return;
+    try {
+      await fetchApi(`/accounts/${accountId}`, { method: 'DELETE' });
+      alert("Conta removida com sucesso!");
+      loadData();
+    } catch (error) {
+      console.error("Erro ao remover conta:", error);
+      alert("Erro ao remover conta.");
+    }
+  };
+
   const getIcon = (type: string) => {
     switch (type) {
       case "CHECKING": return <Wallet className="h-8 w-8 text-blue-500" />;
@@ -95,8 +107,18 @@ export default function AccountsPage() {
       <div className="grid gap-6 md:grid-cols-4">
         {accounts.map((account) => (
           <Card key={account.id} className="relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-4 opacity-10">
+            <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
               {getIcon(account.type)}
+            </div>
+            <div className="absolute top-2 right-2">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="h-8 w-8 text-muted-foreground hover:text-rose-500"
+                onClick={() => handleDelete(account.id)}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
             </div>
             <CardHeader className="pb-2">
               <CardTitle className="text-lg">{account.name}</CardTitle>

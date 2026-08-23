@@ -11,4 +11,9 @@ export class AccountsController {
   findAll(@Request() req) {
     return this.accountsService.findAll(req.user.userId);
   }
+
+  @Delete(':id')
+  remove(@Param('id') id: string, @Request() req) {
+    return this.accountsService.remove(id, req.user.userId);
+  }
 }

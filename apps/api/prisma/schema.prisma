@@ -18,6 +18,7 @@ model User {
   accounts     Account[]
   categories   Category[]
   connections  OpenFinanceConnection[]
+  insights     FinancialInsight[]
 
   @@map("users")
 }
@@ -60,6 +61,7 @@ model Account {
   type         String   // e.g., CHECKING, SAVINGS, CREDIT_CARD
   balance      Float    @default(0)
   currency     String   @default("BRL")
+  isActive     Boolean  @default(true) // Controle de deleção lógica (soft delete)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -102,4 +104,17 @@ model Transaction {
   category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
 
   @@map("transactions")
+}
+
+model FinancialInsight {
+  id        String   @id @default(uuid())
+  userId    String
+  content   String
+  type      String   // INFO, WARNING, SUCCESS
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("financial_insights")
 }

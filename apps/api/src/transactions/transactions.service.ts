@@ -10,6 +10,7 @@ export class TransactionsService {
       where: {
         account: {
           userId: userId,
+          isActive: true,
         },
       },
       include: {

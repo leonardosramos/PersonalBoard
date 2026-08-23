@@ -2,7 +2,7 @@
 
 O **Personal Board** é um painel unificado para gestão e análise financeira inteligente. Construído do zero em arquitetura de monorepo, a aplicação conta com integrações avançadas de Open Finance para buscar extratos reais, oferecendo controle orçamentário moderno e centralizado.
 
-Versão atual: `v0.1.0` (Fase 3 do MVP - Open Finance)
+Versão atual: `v0.2.0` (Fase 4 do MVP - Insights Inteligentes)
 
 ---
 
@@ -93,7 +93,7 @@ Isso levantará:
 1. **Fase 1: Infraestrutura e Banco**: Setup do Monorepo, Docker, Prisma, e scaffolding do Nest.js. Migrações da estrutura de `User`, `Account`, `Category`, `Transaction`. Autenticação JWT estática provisória.
 2. **Fase 2: Telas e Layout**: Layout elegante (Dark/Light mode, Shadcn), roteamento do Next.js (protegido por middleware de token falso). Páginas de `Contas`, `Extrato`, `Analytics`, e `Dashboard`.
 3. **Fase 3: Integração Pluggy**: Implementação real. Tabela de `OpenFinanceConnection`, webhook flow de criação de item e Token. Mecanismo robusto de Upsert no banco (método `fetchAllTransactions`) que previne duplicação de contas. Widgets funcionais habilitados com modo Sandbox na listagem de contas, além do botão de sincronização manual.
+4. **Fase 4: Inteligência & Insights**: Auto-categorização baseada nos metadados do Open Finance, geração de alertas "Rule-based" (maior gasto, tendências de despesa) e reestruturação do Dashboard para comportar a linha do tempo de insights e gráficos (Evolução de Fluxo de Caixa).
 
-## Próximos Passos (Fase 4)
-- Geração de *Insights* através dos dados absorvidos da API da Pluggy.
-- Automação de inteligência para classificar os gastos que a API envia em nosso modelo estático de categorias.
+## Próximos Passos (Fase 5 - Final)
+- **Polimento e Lançamento**: Realizar refinamentos visuais, auditoria de rotas vazando dados e fechar bugs em casos extremos antes de subir para Produção (Deploy).

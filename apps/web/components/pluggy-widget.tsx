@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import { fetchApi } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
+import { toast } from "sonner"
 
 // PluggyConnect precisa ser importado dinamicamente para não quebrar no SSR do Next.js
 const PluggyConnect = dynamic(
@@ -25,7 +26,7 @@ export function PluggyWidget({ onSyncStart }: { onSyncStart?: () => void }) {
       setIsOpen(true)
     } catch (error) {
       console.error("Erro ao obter connect token:", error)
-      alert("Falha ao iniciar conexão com o banco.")
+      toast.error("Falha ao iniciar conexão com o banco.")
     } finally {
       setLoading(false)
     }
@@ -41,9 +42,10 @@ export function PluggyWidget({ onSyncStart }: { onSyncStart?: () => void }) {
         body: JSON.stringify({ itemId }),
       })
       
-      alert("Conexão realizada com sucesso! Seus dados estão sendo sincronizados.");
-      // Aqui podemos recarregar a página ou notificar o pai para atualizar a lista
-      window.location.reload();
+      toast.success("Conexão realizada com sucesso! Seus dados estão sendo sincronizados.");
+      
+      // Delay pequeno para o toast aparecer antes do reload
+      setTimeout(() => window.location.reload(), 1500);
     } catch (error) {
       console.error("Erro ao processar item do Pluggy:", error)
     }

@@ -16,10 +16,8 @@ export class OpenFinanceController {
   async createItem(@Request() req, @Body('itemId') itemId: string) {
     const connection = await this.openFinanceService.createConnection(req.user.id, itemId);
     
-    // Iniciar sync assíncrono em background (não bloqueia a resposta)
-    this.openFinanceService.syncConnection(req.user.id, connection.id).catch(err => {
-      console.error('Background sync failed:', err);
-    });
+    // Aguarda a sincronização inicial (traz contas, transações e gera insights)
+    await this.openFinanceService.syncConnection(req.user.id, connection.id);
 
     return connection;
   }
@@ -27,5 +25,10 @@ export class OpenFinanceController {
   @Post('sync/:id')
   async syncConnection(@Request() req, @Param('id') id: string) {
     return this.openFinanceService.syncConnection(req.user.id, id);
+  }
+
+  @Post('sync-all')
+  async syncAllConnections(@Request() req) {
+    return this.openFinanceService.syncAllConnections(req.user.id);
   }
 }

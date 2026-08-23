@@ -1,0 +1,28 @@
+# Configuração de Deploy para Render.com
+# Este arquivo automatiza o deploy da API NestJS.
+
+services:
+  - type: web
+    name: personal-board-api
+    env: node
+    region: ohio
+    plan: free
+    # Usamos o pnpm via npm, instala dependências e faz o build do backend
+    buildCommand: "npm install -g pnpm && pnpm install && pnpm --filter api run build"
+    # Antes de iniciar, geramos o Prisma Client e rodamos migrations pendentes
+    startCommand: "cd apps/api && pnpm prisma generate && pnpm prisma migrate deploy && pnpm start:prod"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        sync: false # Preencher manualmente no dashboard com a URL do Neon
+      - key: JWT_SECRET
+        sync: false # Gerar e preencher manualmente no dashboard
+      - key: PLUGGY_CLIENT_ID
+        sync: false # Preencher manualmente
+      - key: PLUGGY_CLIENT_SECRET
+        sync: false # Preencher manualmente
+      - key: FRONTEND_URL
+        sync: false # Ex: https://seu-frontend-vercel.vercel.app
