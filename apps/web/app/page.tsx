@@ -7,12 +7,12 @@ export default function Home() {
       <header className="flex items-center justify-between p-6 w-full max-w-6xl mx-auto">
         <h1 className="text-2xl font-bold tracking-tight">Personal Board</h1>
         <div className="flex items-center gap-4">
-          <Link href="/login">
-            <Button variant="ghost">Entrar</Button>
-          </Link>
-          <Link href="/register">
-            <Button>Começar Agora</Button>
-          </Link>
+          <Button asChild variant="ghost">
+            <Link href="/login">Entrar</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/register">Começar Agora</Link>
+          </Button>
         </div>
       </header>
 
@@ -24,16 +24,16 @@ export default function Home() {
           Conecte suas contas via Open Finance, visualize seus gastos, e planeje seu futuro em um único dashboard intuitivo. Sem transações, apenas insights poderosos.
         </p>
         <div className="flex items-center gap-4">
-          <Link href="/register">
-            <Button size="lg" className="h-12 px-8 text-base">
+          <Button asChild size="lg" className="h-12 px-8 text-base">
+            <Link href="/register">
               Criar Conta Gratuita
-            </Button>
-          </Link>
-          <Link href="/login">
-            <Button variant="outline" size="lg" className="h-12 px-8 text-base">
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="h-12 px-8 text-base">
+            <Link href="/login">
               Acessar Painel
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </main>
 
