@@ -66,8 +66,8 @@ export default function TransactionsPage() {
               <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : (
-            <div className="rounded-md border">
-              <table className="w-full text-sm text-left">
+            <div className="rounded-md border overflow-x-auto">
+              <table className="w-full text-sm text-left min-w-[600px]">
                 <thead className="bg-muted/50 border-b">
                   <tr>
                     <th className="px-4 py-3 font-medium">Data</th>
@@ -80,11 +80,11 @@ export default function TransactionsPage() {
                 <tbody className="divide-y">
                   {filteredTransactions.map((t) => (
                     <tr key={t.id} className="hover:bg-muted/50 transition-colors">
-                      <td className="px-4 py-3 text-muted-foreground">
+                      <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">
                         {new Date(t.date).toLocaleDateString('pt-BR')}
                       </td>
-                      <td className="px-4 py-3 font-medium">{t.description}</td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 font-medium min-w-[200px]">{t.description}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">
                         <span 
                           className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
                           style={{ backgroundColor: `${t.category?.color}20`, color: t.category?.color || '#ccc' }}
@@ -92,8 +92,8 @@ export default function TransactionsPage() {
                           {t.category?.name}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-muted-foreground">{t.account?.name}</td>
-                      <td className={`px-4 py-3 text-right font-bold ${t.type === 'INCOME' ? 'text-emerald-500' : ''}`}>
+                      <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{t.account?.name}</td>
+                      <td className={`px-4 py-3 text-right font-bold whitespace-nowrap ${t.type === 'INCOME' ? 'text-emerald-500' : ''}`}>
                         {t.type === 'INCOME' ? '+' : ''}
                         {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(t.amount)}
                       </td>

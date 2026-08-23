@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Receipt, LineChart, LogOut, Wallet } from "lucide-react";
 
-export function Sidebar() {
+export function SidebarContent({ onItemClick }: { onItemClick?: () => void }) {
   const pathname = usePathname();
 
   const handleLogout = () => {
@@ -20,7 +20,7 @@ export function Sidebar() {
   ];
 
   return (
-    <div className="flex h-screen w-64 flex-col bg-card border-r border-border">
+    <>
       <div className="flex h-16 items-center px-6 border-b border-border">
         <div className="text-xl font-bold text-primary flex items-center gap-2">
           <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
@@ -40,6 +40,7 @@ export function Sidebar() {
               <Link
                 key={item.name}
                 href={item.href}
+                onClick={onItemClick}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors ${
                   isActive 
                     ? "bg-primary text-primary-foreground font-medium shadow-sm" 
@@ -63,6 +64,14 @@ export function Sidebar() {
           Sair da Conta
         </button>
       </div>
+    </>
+  );
+}
+
+export function Sidebar() {
+  return (
+    <div className="hidden md:flex h-screen w-64 flex-col bg-card border-r border-border shrink-0">
+      <SidebarContent />
     </div>
   );
 }

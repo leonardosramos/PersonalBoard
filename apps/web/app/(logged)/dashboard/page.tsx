@@ -90,7 +90,7 @@ export default function DashboardPage() {
         <p className="text-muted-foreground mt-2">Bem-vindo de volta! Aqui está o resumo das suas finanças com inteligência.</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Saldo Atual</CardTitle>
@@ -117,7 +117,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="sm:col-span-2 md:col-span-1">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Despesas</CardTitle>
             <ArrowDownRight className="h-4 w-4 text-rose-500" />
@@ -137,7 +137,7 @@ export default function DashboardPage() {
             <CardTitle>Evolução Financeira</CardTitle>
             <CardDescription>O histórico do seu saldo nos dias em que houve transações.</CardDescription>
           </CardHeader>
-          <CardContent className="h-[300px]">
+          <CardContent className="h-[250px] md:h-[300px]">
              {chartData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>

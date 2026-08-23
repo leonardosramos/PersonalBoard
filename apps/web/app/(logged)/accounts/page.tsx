@@ -96,7 +96,7 @@ export default function AccountsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Contas e Cartões</h1>
           <p className="text-muted-foreground mt-2">Gerencie suas contas e saldos.</p>
@@ -104,7 +104,7 @@ export default function AccountsPage() {
         <PluggyWidget onSyncStart={() => setLoading(true)} />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {accounts.map((account) => (
           <Card key={account.id} className="relative overflow-hidden">
             <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
