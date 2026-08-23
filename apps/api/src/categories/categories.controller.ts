@@ -9,6 +9,6 @@ export class CategoriesController {
 
   @Get()
   findAll(@Request() req) {
-    return this.categoriesService.findAll(req.user.userId);
+    return this.categoriesService.findAll(req.user.id);
   }
 }

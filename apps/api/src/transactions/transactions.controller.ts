@@ -10,6 +10,6 @@ export class TransactionsController {
   @Get()
   findAll(@Request() req) {
     // Para fins do MVP, vamos buscar todas as transações, sem paginação complexa
-    return this.transactionsService.findAll(req.user.userId);
+    return this.transactionsService.findAll(req.user.id);
   }
 }

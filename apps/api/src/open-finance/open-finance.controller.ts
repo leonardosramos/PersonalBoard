@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, UseGuards, Request, HttpException, HttpStatus } from '@nestjs/common';
 import { OpenFinanceService } from './open-finance.service';
 import { AuthGuard } from '@nestjs/passport';
 
@@ -14,12 +14,17 @@ export class OpenFinanceController {
 
   @Post('item')
   async createItem(@Request() req, @Body('itemId') itemId: string) {
-    const connection = await this.openFinanceService.createConnection(req.user.id, itemId);
-    
-    // Aguarda a sincronização inicial (traz contas, transações e gera insights)
-    await this.openFinanceService.syncConnection(req.user.id, connection.id);
-
-    return connection;
+    try {
+      const connection = await this.openFinanceService.createConnection(req.user.id, itemId);
+      await this.openFinanceService.syncConnection(req.user.id, connection.id);
+      return connection;
+    } catch (error: any) {
+      throw new HttpException({
+        status: HttpStatus.INTERNAL_SERVER_ERROR,
+        error: error.message || 'Erro desconhecido',
+        stack: error.stack
+      }, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
   @Post('sync/:id')
